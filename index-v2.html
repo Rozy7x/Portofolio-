@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Zairozi — Portofolio Digital | Cyberpunk Edition</title>
+  <meta name="description" content="Portofolio digital M. Zairozi — Pengalaman Produksi & Packing AMDK, Lulusan Multimedia SMKN 2 Sukorejo, Sertifikasi Mimo (Python, HTML, CSS, SQL)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CYBERPUNK NEON DESIGN SYSTEM — M. ZAIROZI PORTFOLIO
+       ============================================================ */
+    :root {
+      --bg-void: #05060d;
+      --bg-deep: #090b18;
+      --bg-panel: rgba(12, 16, 34, 0.78);
+      --bg-panel-solid: #0c1022;
+      --border-dim: rgba(0, 240, 255, 0.2);
+      --border-bright: rgba(0, 240, 255, 0.65);
+
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --magenta: #ff2a85;
+      --magenta-soft: rgba(255, 42, 133, 0.16);
+      --purple: #9d4edd;
+      --yellow: #fcee0a;
+      --green: #00ff9d;
+
+      --text-main: #e8f1ff;
+      --text-muted: #93a4c4;
+      --text-dim: #647494;
+
+      --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+      --font-mono: 'Share Tech Mono', 'Consolas', monospace;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+      --clip-md: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      --clip-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      --clip-btn: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(255, 42, 133, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(157, 78, 221, 0.12), transparent 40%),
+        linear-gradient(180deg, #05060d 0%, #070914 45%, #05060d 100%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient particle canvas */
+    #cyber-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Subtle CRT Scanline overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 89;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 52%, rgba(2, 3, 8, 0.62) 100%);
+    }
+
+    body.fx-off .scanlines,
+    body.fx-off #cyber-canvas,
+    body.fx-off .hero-grid-floor {
+      opacity: 0;
+    }
+
+    /* ============================================================
+       BOOT LOADER
+       ============================================================ */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #04050a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.5s var(--ease), visibility 0.5s ease;
+    }
+
+    #boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-box {
+      width: min(460px, 100%);
+      border: 1px solid var(--border-bright);
+      background: rgba(8, 12, 26, 0.92);
+      padding: 28px;
+      clip-path: var(--clip-md);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);
+      font-family: var(--font-mono);
+    }
+
+    .boot-title {
+      color: var(--cyan);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .boot-log {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      min-height: 52px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .boot-log span {
+      color: var(--green);
+    }
+
+    .boot-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .boot-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 14px var(--cyan);
+      transition: width 0.08s linear;
+    }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+       ============================================================ */
+    .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.18;
+    }
+
+    .section-title span {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cyber Card Base */
+    .cyber-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      clip-path: var(--clip-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .cyber-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 240, 255, 0.11),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .cyber-card:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 10px 36px rgba(0, 240, 255, 0.12), inset 0 0 24px rgba(0, 240, 255, 0.04);
+    }
+
+    .cyber-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      clip-path: var(--clip-btn);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #00b8ff);
+      color: #030712;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.38);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.65);
+      background: linear-gradient(135deg, #3ef6ff, var(--cyan));
+    }
+
+    .btn-magenta {
+      background: linear-gradient(135deg, var(--magenta), #b5179e);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.32);
+    }
+
+    .btn-magenta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 34px rgba(255, 42, 133, 0.58);
+    }
+
+    .btn-outline {
+      background: rgba(0, 240, 255, 0.06);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 240, 255, 0.16);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+    }
+
+    /* ============================================================
+       NAVBAR HUD
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 14px 0;
+      transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(5, 7, 16, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(0, 240, 255, 0.22);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #04060f;
+      font-size: 0.8rem;
+      font-weight: 900;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 0.25s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      padding: 6px 10px;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      background: rgba(0, 240, 255, 0.06);
+      clip-path: var(--clip-sm);
+    }
+
+    .fx-toggle {
+      cursor: pointer;
+      color: var(--yellow);
+      border-color: rgba(252, 238, 10, 0.35);
+      background: rgba(252, 238, 10, 0.06);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .fx-toggle:hover {
+      background: rgba(252, 238, 10, 0.16);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      clip-path: var(--clip-sm);
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      padding: 132px 0 88px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-floor {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -80px;
+      height: 360px;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.26) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 133, 0.22) 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: perspective(500px) rotateX(68deg);
+      transform-origin: center top;
+      animation: gridMove 8s linear infinite;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    @keyframes gridMove {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 56px, 0 0; }
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid rgba(0, 255, 157, 0.38);
+      clip-path: var(--clip-sm);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      color: var(--magenta);
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .glitch {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.04;
+      color: #fff;
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .glitch::before {
+      color: var(--cyan);
+      z-index: -1;
+      transform: translate(-2px, 0);
+      animation: glitchA 4.2s infinite steps(1);
+    }
+
+    .glitch::after {
+      color: var(--magenta);
+      z-index: -2;
+      transform: translate(2px, 0);
+      animation: glitchB 4.2s infinite steps(1);
+    }
+
+    @keyframes glitchA {
+      0%, 91%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); opacity: 0; }
+      92% { clip-path: inset(12% 0 65% 0); transform: translate(-4px, -1px); opacity: 0.85; }
+      94% { clip-path: inset(56% 0 18% 0); transform: translate(4px, 1px); opacity: 0.75; }
+      96% { clip-path: inset(28% 0 42% 0); transform: translate(-2px, 0); opacity: 0.8; }
+      98% { clip-path: inset(75% 0 8% 0); transform: translate(3px, 0); opacity: 0.65; }
+    }
+
+    @keyframes glitchB {
+      0%, 89%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); opacity: 0; }
+      90% { clip-path: inset(60% 0 15% 0); transform: translate(4px, 1px); opacity: 0.8; }
+      93% { clip-path: inset(20% 0 58% 0); transform: translate(-4px, -1px); opacity: 0.75; }
+      95% { clip-path: inset(44% 0 36% 0); transform: translate(2px, 0); opacity: 0.85; }
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.24rem);
+      color: var(--cyan);
+      min-height: 1.9em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 10px;
+      height: 1.15em;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+      animation: blink 0.85s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .hero-meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-row b {
+      color: var(--text-main);
+      font-weight: 400;
+    }
+
+    /* Holographic ID Card */
+    .id-stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .holo-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, rgba(14, 21, 46, 0.92), rgba(10, 10, 24, 0.95));
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+      padding: 24px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.58),
+        0 0 36px rgba(0, 240, 255, 0.18),
+        inset 0 0 32px rgba(255, 42, 133, 0.08);
+    }
+
+    .holo-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(0, 240, 255, 0.14) 50%, rgba(255, 42, 133, 0.12) 55%, transparent 75%);
+      transform: translateX(-120%);
+      animation: holoSheen 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes holoSheen {
+      0%, 70% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .holo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.3);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .holo-top .badge-live {
+      color: var(--yellow);
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 18px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.2), rgba(255, 42, 133, 0.12) 55%, #070a18 100%);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      clip-path: var(--clip-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .laser-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), #fff, var(--magenta), transparent);
+      box-shadow: 0 0 14px var(--cyan);
+      animation: laserScan 3.4s ease-in-out infinite;
+    }
+
+    @keyframes laserScan {
+      0%, 100% { top: 8%; opacity: 0.4; }
+      50% { top: 90%; opacity: 1; }
+    }
+
+    .monogram {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fff, var(--cyan) 50%, var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.45));
+      line-height: 1;
+    }
+
+    .monogram-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .avatar-circle {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.45), 0 0 40px rgba(255, 42, 133, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .avatar-circle::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      background: #070a18;
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.2), rgba(255, 42, 133, 0.14) 60%, #070a18 100%);
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .avatar-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .holo-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      padding: 10px 12px;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .holo-barcode {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(0, 240, 255, 0.26);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .barcode-bars {
+      flex: 1;
+      height: 18px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cyan) 0 2px,
+        transparent 2px 5px,
+        var(--magenta) 5px 7px,
+        transparent 7px 11px,
+        var(--cyan) 11px 14px,
+        transparent 14px 16px
+      );
+      opacity: 0.65;
+    }
+
+    /* ============================================================
+       MARQUEE TICKER
+       ============================================================ */
+    .ticker-wrap {
+      position: relative;
+      z-index: 4;
+      border-block: 1px solid rgba(0, 240, 255, 0.28);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.08), rgba(255, 42, 133, 0.08), rgba(0, 240, 255, 0.08));
+      padding: 13px 0;
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 34px;
+      padding-right: 34px;
+      animation: marquee 26s linear infinite;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #dff8ff;
+    }
+
+    .ticker-track span.sep {
+      color: var(--magenta);
+      text-shadow: 0 0 10px var(--magenta);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* ============================================================
+       STATS TELEMETRY
+       ============================================================ */
+    .stats-section {
+      padding: 46px 0 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+      line-height: 1.1;
+    }
+
+    .stat-card:nth-child(even) .stat-num {
+      color: var(--magenta);
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       ABOUT / PROFIL
+       ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      padding: 32px;
+    }
+
+    .about-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bio-item {
+      padding: 13px 14px;
+      background: rgba(255, 255, 255, 0.028);
+      border-left: 2px solid var(--cyan);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bio-item:hover {
+      background: rgba(0, 240, 255, 0.07);
+      border-left-color: var(--magenta);
+    }
+
+    .bio-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .bio-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .bio-val {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       TIMELINE PENGALAMAN
+       ============================================================ */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--magenta), var(--purple));
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -34px;
+      top: 26px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-void);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+      display: grid;
+      place-items: center;
+    }
+
+    .timeline-node::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--magenta);
+    }
+
+    .exp-card {
+      padding: 28px 30px;
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .exp-company {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+
+    .exp-role {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .exp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      padding: 5px 11px;
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      background: rgba(0, 240, 255, 0.09);
+      color: var(--cyan);
+      text-transform: uppercase;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    }
+
+    .tag-pill.hot {
+      border-color: rgba(255, 42, 133, 0.55);
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff85b9;
+    }
+
+    .tag-pill.warn {
+      border-color: rgba(252, 238, 10, 0.5);
+      background: rgba(252, 238, 10, 0.1);
+      color: var(--yellow);
+    }
+
+    .tag-pill.ok {
+      border-color: rgba(0, 255, 157, 0.45);
+      background: rgba(0, 255, 157, 0.1);
+      color: var(--green);
+    }
+
+    .exp-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ============================================================
+       SKILLS & FILTER TABS
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      clip-path: var(--clip-sm);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #030712;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+      font-weight: 700;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .skill-card.filtered-out {
+      display: none;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .skill-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 0.84rem;
+    }
+
+    .skill-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .meter-track {
+      height: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+      transition: width 1.1s var(--ease);
+    }
+
+    .skill-card:nth-child(even) .meter-fill {
+      background: linear-gradient(90deg, var(--magenta), var(--purple), var(--cyan));
+    }
+
+    /* ============================================================
+       SERTIFIKASI MIMO
+       ============================================================ */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .cert-card {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 2px solid var(--cyan);
+    }
+
+    .cert-card[data-accent="magenta"] {
+      border-top-color: var(--magenta);
+    }
+
+    .cert-card[data-accent="purple"] {
+      border-top-color: var(--purple);
+    }
+
+    .cert-card[data-accent="green"] {
+      border-top-color: var(--green);
+    }
+
+    .cert-card.filtered-out {
+      display: none;
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cert-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+
+    .cert-summary {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .cert-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .cert-points li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .cert-points li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+
+    .cert-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(0, 240, 255, 0.24);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .cert-date {
+      color: #fff;
+    }
+
+    .cert-signer {
+      color: var(--cyan);
+    }
+
+    /* ============================================================
+       PENDIDIKAN & DOKUMEN
+       ============================================================ */
+    .edu-doc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+    }
+
+    .edu-card {
+      padding: 32px;
+      position: relative;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--yellow);
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .edu-school {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #fff;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .edu-major {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .edu-details {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(0, 240, 255, 0.25);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .edu-details div strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .doc-card {
+      padding: 32px;
+    }
+
+    .doc-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .doc-note {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      margin-bottom: 18px;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .doc-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .doc-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================================
+       CONTACT + GENERATOR SURAT LAMARAN CEPAT
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      padding: 32px;
+    }
+
+    .contact-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      clip-path: var(--clip-sm);
+      text-decoration: none;
+      color: #fff;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .contact-row:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      transform: translateX(4px);
+    }
+
+    .contact-row .c-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .contact-row .c-val {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .gen-panel {
+      padding: 32px;
+    }
+
+    .gen-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.07em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .gen-panel .sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      background: rgba(3, 6, 16, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+    }
+
+    .letter-preview {
+      background: rgba(3, 6, 16, 0.9);
+      border: 1px dashed rgba(0, 240, 255, 0.32);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #d8e6ff;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      max-height: 225px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .gen-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       FOOTER & TOAST
+       ============================================================ */
+    footer {
+      position: relative;
+      z-index: 3;
+      border-top: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 32px 0 40px;
+      background: rgba(4, 6, 14, 0.85);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .footer-inner strong {
+      color: var(--cyan);
+      font-weight: 400;
+    }
+
+    .to-top {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background: rgba(0, 240, 255, 0.06);
+      text-decoration: none;
+      clip-path: var(--clip-sm);
+      transition: background 0.25s ease;
+    }
+
+    .to-top:hover {
+      background: rgba(0, 240, 255, 0.16);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 150;
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #030712;
+      background: var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.55);
+      clip-path: var(--clip-sm);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.35s var(--ease), opacity 0.35s ease;
+      pointer-events: none;
+      font-weight: 700;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 980px) {
+      .hero-layout,
+      .about-grid,
+      .edu-doc-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .holo-card {
+        max-width: 440px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        position: fixed;
+        top: 66px;
+        left: 4%;
+        right: 4%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 18px;
+        background: rgba(7, 10, 24, 0.97);
+        border: 1px solid rgba(0, 240, 255, 0.45);
+        clip-path: var(--clip-md);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .hud-clock {
+        display: none;
+      }
+
+      .skills-grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 74px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bio-list,
+      .form-grid,
+      .holo-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .about-card,
+      .edu-card,
+      .doc-card,
+      .contact-panel,
+      .gen-panel,
+      .exp-card,
+      .cert-card {
+        padding: 22px;
+      }
+
+      .timeline {
+        padding-left: 26px;
+      }
+
+      .timeline-node {
+        left: -26px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .timeline::before {
+        left: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .hero-grid-floor {
+        animation: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      #cyber-canvas, .scanlines, .vignette, .navbar, .hero, .ticker-wrap,
+      .stats-section, #profil, #pengalaman, #keahlian, #sertifikat, #pendidikan,
+      .contact-panel, footer, #toast, #boot-screen, .gen-actions,
+      .section-header, .gen-panel h3, .gen-panel .sub, .form-grid {
+        display: none !important;
+      }
+      #kontak, .container, .contact-grid, .gen-panel {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        border: none !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        clip-path: none !important;
+      }
+      .letter-preview {
+        max-height: none !important;
+        border: none !important;
+        background: #fff !important;
+        color: #111 !important;
+        font-family: 'Times New Roman', serif !important;
+        font-size: 12pt !important;
+        padding: 18mm !important;
+        line-height: 1.65 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Visual Layers -->
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Fast Boot Screen -->
+  <div id="boot-screen" role="status" aria-label="Memuat portofolio">
+    <div class="boot-box">
+      <div class="boot-title">
+        <span>MZ_OS // v2.7</span>
+        <span style="font-size:0.75rem;color:var(--magenta);">INIT</span>
+      </div>
+      <div class="boot-log" id="boot-log">
+        &gt; Memuat profil &amp; sertifikasi...<br />
+        <span>[OK]</span> M. Zairozi — Pasuruan, ID
+      </div>
+      <div class="boot-bar-track">
+        <div class="boot-bar-fill" id="boot-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">MZ</span>
+        <span>M.ZAIROZI<span>//03</span></span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#pengalaman">Pengalaman</a></li>
+          <li><a href="#keahlian">Keahlian</a></li>
+          <li><a href="#sertifikat">Sertifikat</a></li>
+          <li><a href="#pendidikan">Pendidikan</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <span class="hud-chip hud-clock" id="hud-clock">--:--:-- WIB</span>
+        <button class="hud-chip fx-toggle" id="fx-toggle" type="button" title="Matikan atau nyalakan efek animasi CRT">
+          FX: ON
+        </button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="beranda">
+      <div class="hero-grid-floor" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            SIAP BEKERJA &bull; SUKOREJO, PASURUAN
+          </div>
+
+          <div class="hero-eyebrow">// IDENTITAS DIGITAL KANDIDAT</div>
+          <h1 class="glitch" data-text="M. ZAIROZI">M. ZAIROZI</h1>
+
+          <div class="hero-role" aria-live="polite">
+            <span id="typed-text"></span><span class="cursor-blink" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            Lulusan <strong>Multimedia — SMK Negeri 2 Sukorejo (2023)</strong> dengan pengalaman kerja
+            di bidang <strong>Produksi &amp; Packing AMDK</strong> serta lini produksi manufaktur selama
+            lebih dari <strong>3,5 tahun kerja + 6 bulan PKL percetakan</strong>, diperkuat
+            <strong>4 sertifikat Mimo</strong> (Python, HTML, CSS, dan SQL).
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/6283851953002?text=Halo%20M.%20Zairozi%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kerja." target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Hubungi WhatsApp
+            </a>
+            <a class="btn btn-magenta" href="#sertifikat">Lihat Sertifikat</a>
+            <button class="btn btn-outline" type="button" id="copy-phone-hero">Salin No. HP</button>
+          </div>
+
+          <div class="hero-meta-row">
+            <span>// DOMISILI: <b>Pasuruan, Jawa Timur</b></span>
+            <span>// KONTAK: <b>0838-5195-3002</b></span>
+            <span>// USIA: <b id="hero-age">23 Tahun</b></span>
+          </div>
+        </div>
+
+        <!-- Holographic ID Card -->
+        <div class="id-stage">
+          <div class="holo-card" id="holo-card">
+            <div class="holo-top">
+              <span>CYBER_ID // KANDIDAT</span>
+              <span class="badge-live">&#9679; AKTIF</span>
+            </div>
+
+            <div class="avatar-frame" style="padding: 16px 0; aspect-ratio: auto;">
+              <div class="laser-scan" aria-hidden="true"></div>
+              <div class="avatar-circle">
+                <img src="avatar.jpg" alt="Foto Profil M. Zairozi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="avatar-fallback">MZ</div>
+              </div>
+              <div class="avatar-caption">Pasuruan &bull; Indonesia</div>
+            </div>
+
+            <div class="holo-specs">
+              <div class="spec-item">
+                <div class="spec-label">Nama</div>
+                <div class="spec-val">M. Zairozi</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Kelahiran</div>
+                <div class="spec-val">22 Nov 2003</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Pendidikan</div>
+                <div class="spec-val">SMKN 2 Sukorejo</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Sertifikasi</div>
+                <div class="spec-val">4 Mimo Certs</div>
+              </div>
+            </div>
+
+            <div class="holo-barcode">
+              <div class="barcode-bars" aria-hidden="true"></div>
+              <span>ID-MZ-2003</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neon Ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Produksi &amp; Packing AMDK</span><span class="sep">//</span>
+        <span>PT. Tirta Yakin Sejahtera</span><span class="sep">//</span>
+        <span>Mimo Cert: Python &bull; HTML &bull; CSS &bull; SQL</span><span class="sep">//</span>
+        <span>Multimedia SMKN 2 Sukorejo</span><span class="sep">//</span>
+        <span>Percetakan Eiji Bangil</span><span class="sep">//</span>
+        <span>Siap Kerja &amp; Disiplin</span><span class="sep">//</span>
+      </div>
+      <div class="ticker-track">
+        <span>Produksi &amp; Packing AMDK</span><span class="sep">//</span>
+        <span>PT. Tirta Yakin Sejahtera</span><span class="sep">//</span>
+        <span>Mimo Cert: Python &bull; HTML &bull; CSS &bull; SQL</span><span class="sep">//</span>
+        <span>Multimedia SMKN 2 Sukorejo</span><span class="sep">//</span>
+        <span>Percetakan Eiji Bangil</span><span class="sep">//</span>
+        <span>Siap Kerja &amp; Disiplin</span><span class="sep">//</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         STATS BAR
+         ============================================================ -->
+    <section class="stats-section" aria-label="Ringkasan statistik pengalaman">
+      <div class="container stats-grid">
+        <div class="cyber-card stat-card reveal">
+          <div class="stat-num" data-count="2.5" data-decimals="1" data-suffix=" Th">0</div>
+          <div class="stat-label">PT. Tirta Yakin Sejahtera</div>
+        </div>
+        <div class="cyber-card stat-card reveal">
+          <div class="stat-num" data-count="4" data-decimals="0" data-suffix=" Th">0</div>
+          <div class="stat-label">Total Pengalaman &amp; PKL</div>
+        </div>
+        <div class="cyber-card stat-card reveal">
+          <div class="stat-num" data-count="4" data-decimals="0" data-suffix="">0</div>
+          <div class="stat-label">Sertifikat Mimo Resmi</div>
+        </div>
+        <div class="cyber-card stat-card reveal">
+          <div class="stat-num" data-count="2023" data-decimals="0" data-suffix="">0</div>
+          <div class="stat-label">Lulusan SMKN 2 Sukorejo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROFIL PRIBADI
+         ============================================================ -->
+    <section id="profil">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // Data Diri</span>
+          <h2 class="section-title">Profil <span>Kandidat</span></h2>
+          <p class="section-subtitle">
+            Ringkasan biodata dan karakter kerja yang relevan untuk proses rekrutmen. Data identitas sensitif (seperti NIK dan nomor seri dokumen) sengaja disembunyikan demi keamanan privasi.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="cyber-card about-card reveal">
+            <h3>&gt;_ RINGKASAN SINGKAT</h3>
+            <p>
+              Saya adalah pribadi yang pekerja keras, terbiasa dengan ritme target operasional pabrik, serta mengutamakan ketelitian dan keselamatan di area kerja.
+            </p>
+            <p>
+              Berbekal pengalaman <strong>2,5 tahun di bidang produksi PT. Tirta Yakin Sejahtera</strong> dan <strong>1 tahun di CV. Trijaya Gemilang Briquette</strong>, saya memahami alur kerja lini produksi serta pengemasan (packing) produk AMDK dengan standar kualitas yang rapi dan konsisten.
+            </p>
+            <p>
+              Selain pengalaman lapangan dan <strong>PKL 6 bulan di Percetakan Eiji Bangil</strong>, saya juga menyelesaikan kurikulum <strong>Mimo (Python, HTML, CSS, dan SQL)</strong> pada November–Desember 2026 untuk memperkuat kemampuan dokumentasi data, web, dan otomasi.
+            </p>
+          </div>
+
+          <div class="cyber-card about-card reveal">
+            <h3>&gt;_ TELEMETRI BIODATA</h3>
+            <div class="bio-list">
+              <div class="bio-item">
+                <div class="bio-key">Nama Lengkap</div>
+                <div class="bio-val">M. Zairozi</div>
+              </div>
+              <div class="bio-item">
+                <div class="bio-key">Tempat, Tgl Lahir</div>
+                <div class="bio-val">Pasuruan, 22 Nov 2003</div>
+              </div>
+              <div class="bio-item">
+                <div class="bio-key">Jenis Kelamin</div>
+                <div class="bio-val">Laki-laki</div>
+              </div>
+              <div class="bio-item">
+                <div class="bio-key">Agama</div>
+                <div class="bio-val">Islam</div>
+              </div>
+              <div class="bio-item">
+                <div class="bio-key">Status</div>
+                <div class="bio-val">Belum Kawin</div>
+              </div>
+              <div class="bio-item">
+                <div class="bio-key">Kewarganegaraan</div>
+                <div class="bio-val">Indonesia (WNI)</div>
+              </div>
+              <div class="bio-item full">
+                <div class="bio-key">Domisili</div>
+                <div class="bio-val">Desa Sebandung, Kec. Sukorejo, Kab. Pasuruan, Jawa Timur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PENGALAMAN KERJA
+         ============================================================ -->
+    <section id="pengalaman">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // Riwayat Operasional</span>
+          <h2 class="section-title">Pengalaman <span>Kerja</span></h2>
+          <p class="section-subtitle">
+            Rekam jejak kerja di sektor produksi, packing AMDK, manufaktur briket, dan percetakan.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <article class="cyber-card exp-card">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-company">PT. TIRTA YAKIN SEJAHTERA</h3>
+                  <div class="exp-role">Divisi Produksi &bull; Pengalaman Kerja</div>
+                </div>
+                <div class="exp-badges">
+                  <span class="tag-pill hot">Pengalaman Utama</span>
+                  <span class="tag-pill">2,5 Tahun</span>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Berpengalaman selama dua setengah tahun pada operasional lini produksi. Terbiasa bekerja cepat, teliti, disiplin menjaga target serta kebersihan dan kerapian di area kerja produksi maupun pengemasan.
+              </p>
+            </article>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <article class="cyber-card exp-card">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-company">CV. TRIJAYA GEMILANG BRIQUETTE</h3>
+                  <div class="exp-role">Divisi Produksi &bull; Pengalaman Kerja</div>
+                </div>
+                <div class="exp-badges">
+                  <span class="tag-pill">1 Tahun</span>
+                  <span class="tag-pill ok">Manufaktur</span>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Terlibat langsung dalam proses produksi manufaktur selama satu tahun. Mengasah ketahanan fisik, konsistensi kerja tim, dan kepatuhan terhadap prosedur operasional standar perusahaan.
+              </p>
+            </article>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <article class="cyber-card exp-card">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-company">EIJI BANGIL</h3>
+                  <div class="exp-role">Percetakan &bull; Praktik Kerja Lapangan (PKL)</div>
+                </div>
+                <div class="exp-badges">
+                  <span class="tag-pill warn">6 Bulan</span>
+                  <span class="tag-pill">Percetakan</span>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Menjalankan program Praktik Kerja Lapangan (PKL) di bidang percetakan selama enam bulan. Membangun ketelitian detail hasil kerja, pemahaman alur cetak &amp; finishing, serta komunikasi langsung dengan rekan kerja di lingkungan usaha.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KEAHLIAN
+         ============================================================ -->
+    <section id="keahlian">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // Kemampuan &amp; Modul</span>
+          <h2 class="section-title">Keahlian &amp; <span>Kompetensi</span></h2>
+          <p class="section-subtitle">
+            Kombinasi keahlian teknis lapangan, latar belakang multimedia, sertifikasi digital, dan etos kerja.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori keahlian">
+          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">Semua</button>
+          <button class="filter-btn" type="button" data-filter="produksi" role="tab" aria-selected="false">Produksi</button>
+          <button class="filter-btn" type="button" data-filter="multimedia" role="tab" aria-selected="false">Multimedia &amp; Digital</button>
+          <button class="filter-btn" type="button" data-filter="etos" role="tab" aria-selected="false">Etos Kerja</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="cyber-card skill-card reveal" data-cat="produksi">
+            <div class="skill-head">
+              <h3 class="skill-name">Produksi Packing AMDK</h3>
+              <span class="skill-pct">UTAMA</span>
+            </div>
+            <p class="skill-desc">Keahlian inti yang tercantum di CV: proses produksi serta pengemasan Air Minum Dalam Kemasan secara rapi, cepat, dan teliti.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="94"></div></div>
+          </article>
+
+          <article class="cyber-card skill-card reveal" data-cat="produksi">
+            <div class="skill-head">
+              <h3 class="skill-name">Operasional Lini Produksi</h3>
+              <span class="skill-pct">3,5 TH</span>
+            </div>
+            <p class="skill-desc">Terbiasa menjalankan alur kerja pabrik, target harian, serta menjaga kedisiplinan dan kebersihan area produksi.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="90"></div></div>
+          </article>
+
+          <article class="cyber-card skill-card reveal" data-cat="multimedia">
+            <div class="skill-head">
+              <h3 class="skill-name">HTML &amp; CSS Web Styling</h3>
+              <span class="skill-pct">MIMO CERT</span>
+            </div>
+            <p class="skill-desc">Tersertifikasi menyelesaikan kurikulum HTML (8 Nov 2026) dan CSS (4 Des 2026) untuk struktur halaman web dan tata letak responsif.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="85"></div></div>
+          </article>
+
+          <article class="cyber-card skill-card reveal" data-cat="multimedia">
+            <div class="skill-head">
+              <h3 class="skill-name">Python &amp; SQL Dasar</h3>
+              <span class="skill-pct">MIMO CERT</span>
+            </div>
+            <p class="skill-desc">Tersertifikasi Python (1 Nov 2026) dan SQL (20 Des 2026) untuk logika skrip, struktur data, pembuatan tabel, serta kueri basis data relasional.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="82"></div></div>
+          </article>
+
+          <article class="cyber-card skill-card reveal" data-cat="multimedia">
+            <div class="skill-head">
+              <h3 class="skill-name">Multimedia &amp; Percetakan</h3>
+              <span class="skill-pct">SMK + PKL</span>
+            </div>
+            <p class="skill-desc">Dasar Multimedia SMKN 2 Sukorejo dan PKL 6 bulan di Eiji Bangil yang melatih ketelitian visual serta kerapian hasil cetak.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="80"></div></div>
+          </article>
+
+          <article class="cyber-card skill-card reveal" data-cat="etos">
+            <div class="skill-head">
+              <h3 class="skill-name">Disiplin &amp; Kerja Tim</h3>
+              <span class="skill-pct">AKTIF</span>
+            </div>
+            <p class="skill-desc">Siap bekerja dengan komitmen tinggi, tepat waktu, cepat beradaptasi dengan SOP baru, dan menjaga standar kualitas.</p>
+            <div class="meter-track"><div class="meter-fill" data-level="95"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERTIFIKASI (MIMO)
+         ============================================================ -->
+    <section id="sertifikat">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // Kredensial Terverifikasi</span>
+          <h2 class="section-title">Sertifikat <span>Kompetensi</span></h2>
+          <p class="section-subtitle">
+            Sertifikat penyelesaian kurikulum digital dari <strong>Mimo</strong> atas nama <strong>M Zairozi</strong> (file PDF tersimpan dalam arsip berkas lamaran).
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori sertifikat">
+          <button class="filter-btn cert-filter-btn active" type="button" data-cert-filter="all" role="tab" aria-selected="true">Semua (4)</button>
+          <button class="filter-btn cert-filter-btn" type="button" data-cert-filter="web" role="tab" aria-selected="false">Web &amp; UI</button>
+          <button class="filter-btn cert-filter-btn" type="button" data-cert-filter="programming" role="tab" aria-selected="false">Programming</button>
+          <button class="filter-btn cert-filter-btn" type="button" data-cert-filter="database" role="tab" aria-selected="false">Database</button>
+        </div>
+
+        <div class="cert-grid" id="cert-grid">
+          <article class="cyber-card cert-card reveal" data-cert-cat="programming" data-accent="magenta">
+            <div>
+              <div class="cert-top">
+                <div>
+                  <div class="cert-issuer">Mimo &bull; Certificate of Completion</div>
+                  <h3 class="cert-title">PYTHON</h3>
+                </div>
+                <span class="tag-pill hot">Programming</span>
+              </div>
+              <p class="cert-summary">
+                Menyelesaikan kurikulum dasar pemrograman Python untuk membangun logika dan skrip terstruktur.
+              </p>
+              <ul class="cert-points">
+                <li>Pemahaman konsep inti pemrograman Python</li>
+                <li>Struktur data, control statements, functions, dan modules</li>
+              </ul>
+            </div>
+            <div class="cert-footer">
+              <span>Terbit: <strong class="cert-date">1 Nov 2026</strong></span>
+              <span class="cert-signer">CEO: Johannes Berger</span>
+            </div>
+          </article>
+
+          <article class="cyber-card cert-card reveal" data-cert-cat="web" data-accent="cyan">
+            <div>
+              <div class="cert-top">
+                <div>
+                  <div class="cert-issuer">Mimo &bull; Certificate of Completion</div>
+                  <h3 class="cert-title">HTML</h3>
+                </div>
+                <span class="tag-pill">Web Core</span>
+              </div>
+              <p class="cert-summary">
+                Menyelesaikan kurikulum HTML untuk menyusun struktur semantik dan konten halaman web.
+              </p>
+              <ul class="cert-points">
+                <li>Konsep inti situs web dan struktur dokumen HTML</li>
+                <li>Penerapan elemen dasar untuk pembuatan halaman web</li>
+              </ul>
+            </div>
+            <div class="cert-footer">
+              <span>Terbit: <strong class="cert-date">8 Nov 2026</strong></span>
+              <span class="cert-signer">CEO: Johannes Berger</span>
+            </div>
+          </article>
+
+          <article class="cyber-card cert-card reveal" data-cert-cat="web" data-accent="purple">
+            <div>
+              <div class="cert-top">
+                <div>
+                  <div class="cert-issuer">Mimo &bull; Certificate of Completion</div>
+                  <h3 class="cert-title">CSS</h3>
+                </div>
+                <span class="tag-pill">Styling &amp; UI</span>
+              </div>
+              <p class="cert-summary">
+                Menyelesaikan kurikulum CSS untuk perancangan visual, tata letak, dan presentasi antarmuka web.
+              </p>
+              <ul class="cert-points">
+                <li>Konsep inti CSS dan aturan penataan halaman web</li>
+                <li>Keterampilan styling untuk tampilan antarmuka yang rapi</li>
+              </ul>
+            </div>
+            <div class="cert-footer">
+              <span>Terbit: <strong class="cert-date">4 Des 2026</strong></span>
+              <span class="cert-signer">CEO: Johannes Berger</span>
+            </div>
+          </article>
+
+          <article class="cyber-card cert-card reveal" data-cert-cat="database" data-accent="green">
+            <div>
+              <div class="cert-top">
+                <div>
+                  <div class="cert-issuer">Mimo &bull; Certificate of Completion</div>
+                  <h3 class="cert-title">SQL</h3>
+                </div>
+                <span class="tag-pill ok">Database</span>
+              </div>
+              <p class="cert-summary">
+                Menyelesaikan kurikulum SQL untuk pengelolaan data terstruktur dan kueri basis data relasional.
+              </p>
+              <ul class="cert-points">
+                <li>Pembuatan tabel dan analisis data lewat kueri satu/multi-tabel</li>
+                <li>Pengelolaan dasar relational database secara praktis</li>
+              </ul>
+            </div>
+            <div class="cert-footer">
+              <span>Terbit: <strong class="cert-date">20 Des 2026</strong></span>
+              <span class="cert-signer">CEO: Johannes Berger</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PENDIDIKAN & DOKUMEN
+         ============================================================ -->
+    <section id="pendidikan">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // Kualifikasi &amp; Berkas</span>
+          <h2 class="section-title">Pendidikan &amp; <span>Dokumen</span></h2>
+          <p class="section-subtitle">
+            Latar belakang pendidikan formal serta status kesiapan berkas lamaran dan sertifikasi kerja.
+          </p>
+        </div>
+
+        <div class="edu-doc-grid">
+          <article class="cyber-card edu-card reveal">
+            <div class="edu-year">// TAHUN PELAJARAN 2022 / 2023</div>
+            <h3 class="edu-school">SMK NEGERI 2 SUKOREJO</h3>
+            <div class="edu-major">Kompetensi Keahlian: Multimedia</div>
+            <span class="tag-pill ok">STATUS: LULUS &bull; MEI 2023</span>
+
+            <div class="edu-details">
+              <div><strong>Program Keahlian:</strong> Teknik Komputer dan Informatika</div>
+              <div><strong>Program Pendidikan:</strong> Sekolah Menengah Kejuruan (3 Tahun)</div>
+              <div><strong>Lokasi Sekolah:</strong> Kab. Pasuruan, Jawa Timur</div>
+              <div><strong>Dokumen Kelulusan:</strong> Ijazah Resmi Tersedia</div>
+              <div><strong>Sertifikat Pendukung:</strong> Mimo (Python, HTML, CSS, SQL)</div>
+            </div>
+          </article>
+
+          <article class="cyber-card doc-card reveal">
+            <h3>CHECKLIST BERKAS LAMARAN</h3>
+            <p class="doc-note">Demi privasi, scan &amp; nomor dokumen resmi hanya dilampirkan langsung ke HRD.</p>
+            <div class="doc-list">
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">Daftar Riwayat Hidup (CV)</div>
+                  <div class="doc-sub">Terlampir / Siap Kirim</div>
+                </div>
+                <span class="tag-pill ok">Siap</span>
+              </div>
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">Sertifikat Mimo (4 PDF)</div>
+                  <div class="doc-sub">Python &bull; HTML &bull; CSS &bull; SQL</div>
+                </div>
+                <span class="tag-pill ok">Siap</span>
+              </div>
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">Pas Foto 4x6</div>
+                  <div class="doc-sub">Tersedia</div>
+                </div>
+                <span class="tag-pill ok">Siap</span>
+              </div>
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">KTP Elektronik</div>
+                  <div class="doc-sub">NIK disembunyikan di halaman publik</div>
+                </div>
+                <span class="tag-pill">Privat</span>
+              </div>
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">Ijazah SMK Negeri 2 Sukorejo</div>
+                  <div class="doc-sub">Lulus 5 Mei 2023</div>
+                </div>
+                <span class="tag-pill ok">Siap</span>
+              </div>
+              <div class="doc-row">
+                <div>
+                  <div class="doc-name">SKCK Polsek Sukorejo</div>
+                  <div class="doc-sub">Masa berlaku tertera s.d. 02 Des 2026</div>
+                </div>
+                <span class="tag-pill warn">Perlu Perpanjang</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KONTAK & GENERATOR LAMARAN CEPAT
+         ============================================================ -->
+    <section id="kontak">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 // Komunikasi Langsung</span>
+          <h2 class="section-title">Hubungi <span>M. Zairozi</span></h2>
+          <p class="section-subtitle">
+            Terbuka untuk kesempatan kerja di bidang produksi, packing, manufaktur, maupun posisi relevan lainnya di wilayah Pasuruan dan sekitarnya.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="cyber-card contact-panel reveal">
+            <h3>SALURAN AKTIF</h3>
+            <p>
+              Silakan hubungi saya langsung melalui WhatsApp atau telepon untuk jadwal wawancara dan pengiriman berkas lengkap.
+            </p>
+
+            <div class="contact-links">
+              <a class="contact-row" href="https://wa.me/6283851953002" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="c-lbl">WhatsApp</div>
+                  <div class="c-val">+62 838-5195-3002</div>
+                </div>
+                <span style="color:var(--cyan);font-family:var(--font-mono);">CHAT &rarr;</span>
+              </a>
+
+              <a class="contact-row" href="tel:083851953002">
+                <div>
+                  <div class="c-lbl">Telepon</div>
+                  <div class="c-val">0838-5195-3002</div>
+                </div>
+                <span style="color:var(--magenta);font-family:var(--font-mono);">CALL &rarr;</span>
+              </a>
+
+              <div class="contact-row" style="cursor:pointer;" id="copy-phone-contact" role="button" tabindex="0">
+                <div>
+                  <div class="c-lbl">Lokasi</div>
+                  <div class="c-val">Sukorejo, Kab. Pasuruan</div>
+                </div>
+                <span style="color:var(--yellow);font-family:var(--font-mono);">SALIN HP</span>
+              </div>
+            </div>
+
+            <a class="btn btn-primary" style="width:100%;" href="https://wa.me/6283851953002?text=Halo%20M.%20Zairozi%2C%20kami%20dari%20tim%20HRD%20ingin%20mengundang%20Anda%20untuk%20tahap%20selanjutnya." target="_blank" rel="noopener noreferrer">
+              Kirim Pesan Sekarang
+            </a>
+          </div>
+
+          <div class="cyber-card gen-panel reveal">
+            <h3>&gt;_ GENERATOR SURAT LAMARAN CEPAT</h3>
+            <p class="sub">
+              Otomatis mengisi tanggal hari ini, nama perusahaan, dan posisi yang dilamar sesuai format surat lamaran Anda.
+            </p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="input-pt">Nama Perusahaan (PT/CV)</label>
+                <input id="input-pt" type="text" placeholder="Contoh: PT. Sukses Makmur" value="" />
+              </div>
+              <div class="field">
+                <label for="input-pos">Posisi yang Dilamar</label>
+                <input id="input-pos" type="text" placeholder="Contoh: Operator Produksi / Packing" value="" />
+              </div>
+            </div>
+
+            <div class="letter-preview" id="letter-preview"></div>
+
+            <div class="gen-actions">
+              <button class="btn btn-primary" type="button" id="btn-copy-letter">Salin Surat</button>
+              <button class="btn btn-outline" type="button" id="btn-print-letter">Cetak / Simpan PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year-now">2026</span> <strong>M. ZAIROZI</strong> &bull; Sukorejo, Pasuruan, Jawa Timur</div>
+      <div>Cyberpunk Interactive Portfolio &bull; Privacy-Safe Edition</div>
+      <a class="to-top" href="#beranda">&uarr; KE ATAS</a>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite">Berhasil disalin!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PHONE_RAW = '083851953002';
+
+      /* ---------- Toast ---------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      /* ---------- Boot Loader ---------- */
+      const bootScreen = document.getElementById('boot-screen');
+      const bootFill = document.getElementById('boot-fill');
+      const bootLog = document.getElementById('boot-log');
+      let progress = 0;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function hideBoot() {
+        bootScreen.classList.add('hidden');
+      }
+
+      if (reducedMotion) {
+        hideBoot();
+      } else {
+        bootScreen.addEventListener('click', hideBoot);
+        const bootInterval = setInterval(() => {
+          progress += 14;
+          bootFill.style.width = Math.min(progress, 100) + '%';
+          if (progress >= 45 && progress < 80) {
+            bootLog.innerHTML = '&gt; Memuat pengalaman &amp; 4 sertifikat Mimo...<br /><span>[OK]</span> Python, HTML, CSS, SQL terverifikasi';
+          } else if (progress >= 80) {
+            bootLog.innerHTML = '&gt; Mengaktifkan antarmuka neon...<br /><span>[READY]</span> Selamat datang!';
+          }
+          if (progress >= 105) {
+            clearInterval(bootInterval);
+            setTimeout(hideBoot, 160);
+          }
+        }, 55);
+      }
+
+      /* ---------- Live WIB Clock & Dynamic Age ---------- */
+      const clockEl = document.getElementById('hud-clock');
+      function updateClock() {
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          clockEl.textContent = fmt.format(now).replace(/\./g, ':') + ' WIB';
+        } catch (e) {
+          clockEl.textContent = new Date().toLocaleTimeString() + ' WIB';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      (function setDynamicAge() {
+        const now = new Date();
+        let age = now.getFullYear() - 2003;
+        const m = now.getMonth() - 10;
+        if (m < 0 || (m === 0 && now.getDate() < 22)) age--;
+        const ageEl = document.getElementById('hero-age');
+        if (ageEl && age > 0) ageEl.textContent = age + ' Tahun';
+        const yr = document.getElementById('year-now');
+        if (yr) yr.textContent = now.getFullYear();
+      })();
+
+      /* ---------- Navbar Scroll & Mobile Menu ---------- */
+      const navbar = document.getElementById('navbar');
+      const menuBtn = document.getElementById('menu-btn');
+      const navLinks = document.getElementById('nav-links');
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 36);
+      }, { passive: true });
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      navLinks.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---------- FX Toggle ---------- */
+      const fxBtn = document.getElementById('fx-toggle');
+      let fxOn = true;
+      fxBtn.addEventListener('click', () => {
+        fxOn = !fxOn;
+        document.body.classList.toggle('fx-off', !fxOn);
+        fxBtn.textContent = fxOn ? 'FX: ON' : 'FX: OFF';
+        showToast(fxOn ? 'Efek neon & scanline aktif' : 'Mode tampilan bersih aktif');
+      });
+
+      /* ---------- Typewriter Subtitle ---------- */
+      const roles = [
+        'Produksi & Packing AMDK',
+        '3,5+ Tahun Pengalaman Produksi',
+        'Sertifikat Mimo: Python • HTML • CSS • SQL',
+        'Lulusan Multimedia SMKN 2 Sukorejo'
+      ];
+      const typedEl = document.getElementById('typed-text');
+      let rIdx = 0, cIdx = 0, deleting = false;
+
+      function typeLoop() {
+        const current = roles[rIdx];
+        if (!deleting) {
+          cIdx++;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(typeLoop, 1800);
+            return;
+          }
+          setTimeout(typeLoop, 52);
+        } else {
+          cIdx--;
+          typedEl.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            rIdx = (rIdx + 1) % roles.length;
+            setTimeout(typeLoop, 320);
+            return;
+          }
+          setTimeout(typeLoop, 26);
+        }
+      }
+      if (reducedMotion) {
+        typedEl.textContent = roles[0];
+      } else {
+        typeLoop();
+      }
+
+      /* ---------- 3D Tilt Holographic ID Card ---------- */
+      const holoCard = document.getElementById('holo-card');
+      if (holoCard && !reducedMotion) {
+        holoCard.addEventListener('mousemove', (e) => {
+          const rect = holoCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          holoCard.style.transform = `rotateY(${(x * 16).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg)`;
+        });
+        holoCard.addEventListener('mouseleave', () => {
+          holoCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      /* ---------- Mouse-Follow Glow on Cyber Cards ---------- */
+      document.querySelectorAll('.cyber-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      /* ---------- Reveal on Scroll + Stats Count + Skill Bars ---------- */
+      function animateCounter(el) {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = target * eased;
+          el.textContent = val.toFixed(decimals).replace('.', ',') + suffix;
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toFixed(decimals).replace('.', ',') + suffix;
+        }
+        requestAnimationFrame(step);
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('visible');
+
+          el.querySelectorAll('.stat-num[data-count]').forEach((num) => {
+            if (!num.dataset.done) {
+              num.dataset.done = '1';
+              animateCounter(num);
+            }
+          });
+
+          el.querySelectorAll('.meter-fill[data-level]').forEach((bar) => {
+            bar.style.width = bar.dataset.level + '%';
+          });
+          if (el.classList.contains('skill-card')) {
+            const bar = el.querySelector('.meter-fill[data-level]');
+            if (bar) bar.style.width = bar.dataset.level + '%';
+          }
+
+          io.unobserve(el);
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      /* ---------- Active Nav Link Highlight ---------- */
+      const sectionIds = ['profil', 'pengalaman', 'keahlian', 'sertifikat', 'pendidikan', 'kontak'];
+      const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navAnchors.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+
+      sectionIds.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec) navObserver.observe(sec);
+      });
+
+      /* ---------- Skills Filter Tabs ---------- */
+      const filterBtns = document.querySelectorAll('#keahlian .filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const filter = btn.dataset.filter;
+          skillCards.forEach((card) => {
+            const show = filter === 'all' || card.dataset.cat === filter;
+            card.classList.toggle('filtered-out', !show);
+            if (show) {
+              card.classList.add('visible');
+              const bar = card.querySelector('.meter-fill[data-level]');
+              if (bar) {
+                bar.style.width = '0%';
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => { bar.style.width = bar.dataset.level + '%'; });
+                });
+              }
+            }
+          });
+        });
+      });
+
+      /* ---------- Certificates Filter Tabs ---------- */
+      const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+      const certCards = document.querySelectorAll('.cert-card');
+      certFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          certFilterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const filter = btn.dataset.certFilter;
+          certCards.forEach((card) => {
+            const show = filter === 'all' || card.dataset.certCat === filter;
+            card.classList.toggle('filtered-out', !show);
+            if (show) card.classList.add('visible');
+          });
+        });
+      });
+
+      /* ---------- Copy Helpers ---------- */
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Gagal menyalin otomatis');
+        }
+      }
+
+      document.getElementById('copy-phone-hero').addEventListener('click', () => {
+        copyText(PHONE_RAW, 'No. HP 083851953002 disalin!');
+      });
+
+      const copyContact = document.getElementById('copy-phone-contact');
+      copyContact.addEventListener('click', () => copyText(PHONE_RAW, 'No. HP 083851953002 disalin!'));
+      copyContact.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          copyText(PHONE_RAW, 'No. HP 083851953002 disalin!');
+        }
+      });
+
+      /* ---------- Generator Surat Lamaran Cepat ---------- */
+      const inputPT = document.getElementById('input-pt');
+      const inputPos = document.getElementById('input-pos');
+      const previewEl = document.getElementById('letter-preview');
+
+      function getTanggalID() {
+        try {
+          return new Intl.DateTimeFormat('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Jakarta'
+          }).format(new Date());
+        } catch (e) {
+          return new Date().toLocaleDateString('id-ID');
+        }
+      }
+
+      function renderLetter() {
+        const pt = inputPT.value.trim() || '<Nama Perusahaan>';
+        const pos = inputPos.value.trim() || '<Posisi>';
+        const today = getTanggalID();
+        previewEl.textContent =
+`Pasuruan, ${today}
+
+Perihal  : Lamaran Pekerjaan
+Lampiran : 6 Lembar
+
+Kepada Yth.
+Bapak/Ibu HRD
+${pt}
+Di Tempat
+
+Dengan hormat,
+Sehubungan dengan informasi lowongan pekerjaan di perusahaan yang Bapak/Ibu pimpin, saya yang bertanda tangan di bawah ini:
+
+Nama              : M. Zairozi
+Tempat, Tgl Lahir : Pasuruan, 22 November 2003
+Pendidikan        : SMK Negeri 2 Sukorejo (Multimedia)
+Alamat            : Dusun Krajan, Desa Sebandung RT/RW 004/004,
+                    Kec. Sukorejo, Kab. Pasuruan
+No. HP / WA       : 083851953002
+
+Dengan ini mengajukan permohonan untuk dapat bergabung sebagai ${pos} di ${pt}. Saya memiliki pengalaman kerja di PT. Tirta Yakin Sejahtera (Produksi, 2,5 tahun), CV. Trijaya Gemilang Briquette (Produksi, 1 tahun), serta PKL Percetakan di Eiji Bangil (6 bulan), dan memiliki sertifikat Mimo (Python, HTML, CSS, SQL).
+
+Sebagai bahan pertimbangan, saya siap melampirkan berkas pendukung:
+• Daftar Riwayat Hidup (CV)
+• Sertifikat Kompetensi Mimo (Python, HTML, CSS, SQL)
+• Pas Foto 4x6
+• Scan KTP
+• Ijazah SMK Negeri 2 Sukorejo
+• SKCK
+
+Besar harapan saya Bapak/Ibu dapat mempertimbangkan lamaran ini. Atas perhatiannya saya ucapkan terima kasih.
+
+Hormat saya,
+
+
+M. Zairozi`;
+      }
+
+      inputPT.addEventListener('input', renderLetter);
+      inputPos.addEventListener('input', renderLetter);
+      renderLetter();
+
+      document.getElementById('btn-copy-letter').addEventListener('click', () => {
+        copyText(previewEl.textContent, 'Surat lamaran berhasil disalin!');
+      });
+
+      document.getElementById('btn-print-letter').addEventListener('click', () => {
+        window.print();
+      });
+
+      /* ---------- Ambient Neon Particle Canvas ---------- */
+      const canvas = document.getElementById('cyber-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, particles = [];
+
+      function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        const count = Math.min(Math.floor((W * H) / 24000), 58);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 1.9 + 0.7,
+          color: Math.random() > 0.35 ? '0, 240, 255' : '255, 42, 133'
+        }));
+      }
+
+      function drawParticles() {
+        if (!fxOn || reducedMotion) {
+          ctx.clearRect(0, 0, W, H);
+          requestAnimationFrame(drawParticles);
+          return;
+        }
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, 0.75)`;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(${p.color}, ${(1 - dist / 130) * 0.18})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawParticles);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      drawParticles();
+    })();
+  </script>
+</body>
+</html>
